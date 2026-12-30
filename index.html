@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2547d0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>번호로 바로 가기</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 20px; }
+  input, button { box-sizing: border-box; width: 100%; font-size: 1.5rem; padding: 14px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<h1>번호로 바로 가기</h1>
+<form id="form">
+  <input id="num" inputmode="numeric" pattern="[0-9]+" placeholder="번호" required autofocus>
+  <button>이동</button>
+</form>
+<script>
+  const URL_PREFIX = "https://x1kf.com/galleries/";
+  const URL_SUFFIX = ".inf";
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const id = document.getElementById("num").value.trim();
+    if (/^\d+$/.test(id)) location.href = URL_PREFIX + id + URL_SUFFIX;
+  });
+</script>
+</body>
+</html>
